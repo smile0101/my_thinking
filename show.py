@@ -15,8 +15,6 @@ from bs4 import BeautifulSoup
 from matplotlib import gridspec
 from scipy.signal import find_peaks
 
-# plt.rcParams["font.family"] = "Malgun Gothic"
-# plt.rcParams["axes.unicode_minus"] = False
 def get_korean_font_prop():
     candidate_paths = [
         "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
@@ -33,10 +31,7 @@ def get_korean_font_prop():
 KR_FONT_PROP = get_korean_font_prop()
 plt.rcParams["axes.unicode_minus"] = False
 
-
 st.set_page_config(page_title="chart", layout="wide")
-
-
 @st.cache_data(ttl=300)
 def _naver_code_to_name(code: str):
     """종목코드 → 종목명 (네이버 검색)"""
@@ -308,7 +303,7 @@ def build_fig_1y(item: str, full_df: pd.DataFrame, T: int = 365, N: int = 1):
     ax1.tick_params(axis="x", rotation=45, labelsize=9)
     ax1.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, loc: f"{int(x):,}"))
     ax1.grid(True, linestyle="--", alpha=0.4)
-    ax1.set_title( f"{item} (1년) ", fontsize=14, color="blue", pad=4, fontproperties=KR_FONT_PROP,)
+    ax1.set_title( f"{item} (1년) ", fontsize=14, color="blue", pad=6, fontproperties=KR_FONT_PROP,)
     # ax1.set_title(f"{item} (1년 / T={T})", fontsize=14, color="blue", pad=8)
     fig.subplots_adjust(top=0.92, bottom=0.14, left=0.06, right=0.96)
     return fig
@@ -388,7 +383,7 @@ def build_fig_v(item: str, d: pd.DataFrame, T: int = 130, N: int = 1):
                 bbox=dict(boxstyle="round", fc="white", ec=conf["color"], alpha=0.7),
             )
 
-    ax1.set_title(f"{item} (T={T})", fontsize=14, color="blue", pad=4)
+    ax1.set_title( f"{item} (T={T} ", fontsize=14, color="blue", pad=4, fontproperties=KR_FONT_PROP,)
     ax1.margins(y=0.02)
 
     ax2.plot(x_axis, d["Close"], "--", color="pink", linewidth=3, alpha=0.9)
@@ -473,7 +468,7 @@ def build_fig_w(item: str, full_df: pd.DataFrame, T: int = 60, N: int = 1):
     ax3 = fig.add_subplot(gs[2], sharex=ax1)
     ax4 = fig.add_subplot(gs[3], sharex=ax1)
 
-    ax1.set_title(f"{item} (T={T})")
+    ax1.set_title( f"{item} (T={T} ", fontsize=14, color="blue", pad=4, fontproperties=KR_FONT_PROP,)
     ax1.plot(dates, d["Close"], linewidth=1.4, label="Close")
     ax1.plot(dates, d["High"], "--", linewidth=1.0)
     ax1.plot(dates, d["Low"], "--", linewidth=1.0)
@@ -783,7 +778,7 @@ def build_fig_year(item: str, code: str):
         pd.Timestamp(f"2000-{start_md[0]:02d}-{start_md[1]:02d}"),
         pd.Timestamp(f"2000-{end_md[0]:02d}-{end_md[1]:02d}"),
     )
-    fig.suptitle(f"{item}", fontsize=14, fontweight="bold", y=0.985)
+    fig.suptitle(f"{item}", fontsize=12, fontweight="bold", y=0.985, fontproperties=KR_FONT_PROP,)
     plt.tight_layout()
     return fig, None
 
