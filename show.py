@@ -1,7 +1,8 @@
 import re
 from datetime import datetime, timedelta
 from urllib.parse import quote
-
+from pathlib import Path
+import matplotlib.font_manager as fm
 import FinanceDataReader as fdr
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
@@ -14,8 +15,25 @@ from bs4 import BeautifulSoup
 from matplotlib import gridspec
 from scipy.signal import find_peaks
 
-plt.rcParams["font.family"] = "Malgun Gothic"
+# plt.rcParams["font.family"] = "Malgun Gothic"
+# plt.rcParams["axes.unicode_minus"] = False
+def get_korean_font_prop():
+    candidate_paths = [
+        "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
+        "/usr/share/fonts/truetype/nanum/NanumBarunGothic.ttf",
+        "C:/Windows/Fonts/malgun.ttf",
+    ]
+    for p in candidate_paths:
+        if Path(p).exists():
+            fm.fontManager.addfont(p)
+            return fm.FontProperties(fname=p)
+    return fm.FontProperties()
+
+
+KR_FONT_PROP = get_korean_font_prop()
 plt.rcParams["axes.unicode_minus"] = False
+
+
 st.set_page_config(page_title="chart", layout="wide")
 
 
@@ -290,7 +308,8 @@ def build_fig_1y(item: str, full_df: pd.DataFrame, T: int = 365, N: int = 1):
     ax1.tick_params(axis="x", rotation=45, labelsize=9)
     ax1.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, loc: f"{int(x):,}"))
     ax1.grid(True, linestyle="--", alpha=0.4)
-    ax1.set_title(f"{item} (1년 / T={T})", fontsize=14, color="blue", pad=8)
+    ax1.set_title( f"{item} (1년) ", fontsize=14, color="blue", pad=4, fontproperties=KR_FONT_PROP,)
+    # ax1.set_title(f"{item} (1년 / T={T})", fontsize=14, color="blue", pad=8)
     fig.subplots_adjust(top=0.92, bottom=0.14, left=0.06, right=0.96)
     return fig
 
